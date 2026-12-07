@@ -163,7 +163,7 @@ footer .col>p{text-indent:0}
     </div>
     <div class="chartbox"><canvas id="chart" role="img" aria-label="Line chart of wildfire tree cover loss for the United States, Canada and Russia, 2002 to 2024"></canvas></div>
   </div>
-  <figcaption><b>Source:</b> Our World in Data; pivot table by Noah Ott. The pivot table shows each year's tree cover loss from wildfires minus the previous year's.</figcaption>
+  <figcaption><b>Reading the chart:</b> Large peaks show a large increase in tree cover loss from the year before, and large drops show a large decrease. <b>Canada's highest peak is 2023</b> (marked on the chart), when its loss jumped by about 6.3 million hectares, from about 1.5 million in 2022 to about 7.8 million.<br><b>Source:</b> Our World in Data; pivot table by Noah Ott. The pivot table shows each year's tree cover loss from wildfires minus the previous year's.</figcaption>
   <details class="dd" id="dd-pivot">
     <summary>See the data behind this chart (pivot table)</summary>
     <p style="margin:.7em 0 0;color:var(--muted)">Change in hectares of wildfire tree cover loss compared with the previous year. Positive means more loss than the year before.</p>
@@ -293,7 +293,7 @@ function initChart(WF){
     const data=mode==='diff'?diff:total,ink='#a9afbb',grid='#2b3039';
     if(chart)chart.destroy();
     chart=new Chart(document.getElementById('chart'),{type:'line',
-      data:{labels:PY,datasets:['USA','Canada','Russia'].map(k=>({label:k==='USA'?'United States (baseline)':k,data:data[k],borderColor:FLAG[k],backgroundColor:FLAG[k],borderWidth:k==='USA'?3:2.5,tension:.25,pointRadius:2,pointHoverRadius:5}))},
+      data:{labels:PY,datasets:['USA','Canada','Russia'].map(k=>({label:k==='USA'?'United States (baseline)':k,data:data[k],borderColor:FLAG[k],backgroundColor:FLAG[k],borderWidth:k==='USA'?3:2.5,tension:.25,pointRadius:c=>(mode==='diff'&&k==='Canada'&&PY[c.dataIndex]===2023)?8:2,pointBorderWidth:c=>(mode==='diff'&&k==='Canada'&&PY[c.dataIndex]===2023)?3:1,pointBorderColor:c=>(mode==='diff'&&k==='Canada'&&PY[c.dataIndex]===2023)?'#ffffff':FLAG[k],pointHoverRadius:5}))},
       options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
         plugins:{legend:{labels:{color:'#e6e9ef',usePointStyle:true,font:{family:'Helvetica Neue, Arial, sans-serif'}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+(mode==='diff'&&c.parsed.y>0?'+':'')+fmtN(c.parsed.y)+' ha'}}},
         scales:{x:{ticks:{color:ink},grid:{color:grid}},y:{ticks:{color:ink,callback:v=>(v/1e6).toFixed(1)+'M'},grid:{color:grid},title:{display:true,color:ink,text:mode==='diff'?'Change in hectares vs. prior year':'Hectares lost to wildfire'}}}}});
